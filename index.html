@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Drug Interaction Analyzer</title>
+<style>
+/* ---------------- GLOBAL STYLE ---------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f0f4ff;
+    color: #1d2d50;
+}
+
+/* ---------------- CONTAINER ---------------- */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ---------------- NAVBAR ---------------- */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: #1d2d50;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+nav .logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    flex-shrink: 0; /* يمنع اختفاء العناصر */
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+    padding-bottom: 5px;
+    position: relative;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #4d8cff;
+}
+
+nav ul li a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #4d8cff;
+    border-radius: 2px;
+}
+
+/* ---------------- HERO SECTION ---------------- */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 150px 0 100px;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn-primary {
+    background: #4d8cff;
+    padding: 14px 28px;
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #356bda;
+}
+
+.hero img {
+    width: 450px;
+    max-width: 100%;
+}
+
+/* ---------------- FEATURES SECTION ---------------- */
+.features {
+    margin: 100px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 36px;
+    margin-bottom: 50px;
+}
+
+.feature-boxes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.feature-box {
+    background: #fff;
+    width: 300px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+}
+
+.feature-box h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #4d4bb8;
+}
+
+.feature-box p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ---------------- HOW IT WORKS ---------------- */
+.steps {
+    margin: 100px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.steps h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 36px;
+}
+
+.step-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.step {
+    background: #fff;
+    padding: 25px;
+    width: 280px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.step h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #4d4bb8;
+}
+
+.step p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+    background: #1d2d50;
+    padding: 30px 0;
+    text-align: center;
+    color: #fff;
+    font-size: 16px;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 1200px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero img {
+        margin-top: 30px;
+    }
+    .feature-boxes, .step-grid {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 850px) {
+    .hero-text h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 600px) {
+    nav ul {
+        display: none; /* يمكن لاحقًا إضافة قائمة هامبرغر */
+    }
+    .hero-text h1 {
+        font-size: 32px;
+    }
+    .btn-primary {
+        padding: 12px 24px;
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+    <div class="container">
+        <div class="logo">SDIA</div>
+        <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="Records.html">Records</a></li>
+            <li><a href="anslysis.html">Analysis</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<div class="container hero">
+    <div class="hero-text">
+        <h1>Smart Drug Interaction Analyzer</h1>
+        <p>Analyze and evaluate drug interactions with confidence.</p>
+        <a href="#" class="btn-primary">Start Analysis</a>
+    </div>
+    <img src="img/lan1.png" alt="Doctor Illustration">
+</div>
+
+<!-- ================= FEATURES ================= -->
+<div class="container features">
+    <h2>Key Features</h2>
+    <div class="feature-boxes">
+        <div class="feature-box">
+            <h3>Fast Analysis</h3>
+            <p>Instant drug-interaction results powered by scientific data.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Accurate Results</h3>
+            <p>Clear classification: High, Moderate, or No Interaction.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Smart Suggestions</h3>
+            <p>Recommends safer alternative medications when needed.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ================= HOW IT WORKS ================= -->
+<div class="container steps">
+    <h2>How It Works</h2>
+    <div class="step-grid">
+        <div class="step">
+            <h3>1. Enter Two Drugs</h3>
+            <p>Type the medications you want to analyze.</p>
+        </div>
+        <div class="step">
+            <h3>2. System Checks Interaction</h3>
+            <p>Our engine searches through scientific datasets.</p>
+        </div>
+        <div class="step">
+            <h3>3. Get the Result</h3>
+            <p>We show the risk level + recommendations.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    © 2025 Smart Drug Interaction Analyzer – All Rights Reserved
+</footer>
+
+</body>
+</html>

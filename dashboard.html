@@ -1,0 +1,103 @@
+   
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - SDIA</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Segoe UI', sans-serif; background:#f0f4ff; color:#1d2d50; }
+.container { width:90%; max-width:1200px; margin:0 auto; padding:0 20px; }
+/* Navbar */
+nav {
+    position: fixed; top:0; left:0; width:100%;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:15px 40px; background:#1d2d50; z-index:1000;
+}
+nav .logo { font-size:26px; font-weight:700; color:#fff; }
+nav ul { list-style:none; display:flex; gap:30px; flex-shrink:0; }
+nav ul li a { text-decoration:none; color:#fff; font-size:18px; position:relative; padding-bottom:5px; transition:0.3s; }
+nav ul li a.active::after {
+    content:''; position:absolute; bottom:-3px; left:0; width:100%; height:3px; background:#4d8cff; border-radius:2px;
+}
+nav ul li a:hover { color:#4d8cff; }
+
+/* Dashboard Cards */
+.cards { display:flex; gap:30px; margin-top:100px; flex-wrap:wrap; }
+.card {
+    background:#fff; flex:1; min-width:250px;
+    padding:25px; border-radius:15px;
+    box-shadow:0 5px 18px rgba(0,0,0,0.08);
+    text-align:center; transition:transform 0.3s;
+}
+.card:hover { transform:translateY(-5px); }
+.card h3 { font-size:20px; color:#4d4bb8; margin-bottom:10px; }
+.card p { font-size:16px; }
+
+/* Last Analyses Table */
+table { width:100%; border-collapse:collapse; margin-top:40px; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 5px 18px rgba(0,0,0,0.08); }
+th, td { padding:12px; text-align:center; font-size:16px; border-bottom:1px solid #eee; }
+th { background:#4d8cff; color:#fff; }
+/* مستوى الخطورة مع أيقونة */
+.risk-high { color:#ff4c4c; font-weight:bold; }
+.risk-high::before { content:' '; }
+.risk-moderate { color:#ffd93d; font-weight:bold; }
+.risk-moderate::before { content:''; }
+.risk-safe { color:#4cd137; font-weight:bold; }
+.risk-safe::before { content:''; }
+
+/* Responsive */
+@media(max-width:850px){ .cards{flex-direction:column;} }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="container">
+        <div class="logo">SDIA</div>
+        <ul>
+                <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            <li><a href="Records.html">Records</a></li>
+            <li><a href="anslysis.html">Analysis</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- Dashboard Cards -->
+    <div class="cards">
+        <div class="card">
+            <h3>Today's Analyses</h3>
+            <p>25</p>
+        </div>
+        <div class="card">
+            <h3>Top 3 Interacting Drugs</h3>
+            <p>Warfarin, Ibuprofen, Aspirin</p>
+        </div>
+    </div>
+
+    <!-- Last Analyses Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Drug 1</th>
+                <th>Drug 2</th>
+                <th>Risk Level</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Warfarin</td><td>Ibuprofen</td><td class="risk-high">High</td><td>2025-12-04</td></tr>
+            <tr><td>Metformin</td><td>Prednisone</td><td class="risk-moderate">Moderate</td><td>2025-12-03</td></tr>
+            <tr><td>Paracetamol</td><td>Amoxicillin</td><td class="risk-safe">Safe</td><td>2025-12-02</td></tr>
+            <tr><td>Aspirin</td><td>Ibuprofen</td><td class="risk-high">High</td><td>2025-12-01</td></tr>
+            <tr><td>Metformin</td><td>Warfarin</td><td class="risk-moderate">Moderate</td><td>2025-11-30</td></tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

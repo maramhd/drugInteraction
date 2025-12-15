@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drug Interaction - SDIA</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', sans-serif; background:#e6f0ff; color:#1d2d50; }
+.container { width:90%; max-width:1200px; margin:0 auto; padding:0 20px; }
+
+/* Navbar */
+nav {
+    position:fixed; top:0; left:0; width:100%; display:flex; justify-content:space-between; align-items:center; padding:15px 40px; background:#1d2d50; z-index:1000;
+}
+nav .logo { font-size:26px; font-weight:700; color:#fff; }
+nav ul { list-style:none; display:flex; gap:30px; flex-shrink:0; }
+nav ul li a { text-decoration:none; color:#fff; font-size:18px; position:relative; padding-bottom:5px; transition:0.3s; }
+nav ul li a.active::after { content:''; position:absolute; bottom:-3px; left:0; width:100%; height:3px; background:#4d8cff; border-radius:2px; }
+nav ul li a:hover { color:#4d8cff; }
+
+/* Analysis Form */
+.analysis {
+    margin-top:100px;
+    background:#fff; padding:40px 30px; border-radius:15px; box-shadow:0 5px 18px rgba(0,0,0,0.08);
+    display:flex; flex-direction:column; align-items:center; gap:20px;
+}
+.analysis h2 { font-size:28px; color:#4d4bb8; text-align:center; }
+.drug-pair { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.drug-pair label { font-size:16px; width:100px; }
+.drug-pair input { flex:1; padding:10px 12px; border-radius:8px; border:1px solid #ccc; font-size:16px; }
+.analysis button { padding:12px 25px; font-size:16px; border-radius:8px; border:none; cursor:pointer; transition:0.3s; }
+#analyzeBtn { background:#4d8cff; color:#fff; }
+#analyzeBtn:hover { background:#356bda; }
+#clearBtn { background:#ff4c4c; color:#fff; }
+#clearBtn:hover { background:#c0392b; }
+
+/* Result Section */
+.result { margin-top:40px; display:flex; flex-direction:column; align-items:center; gap:25px; }
+.result h2 { font-size:26px; color:#4d4bb8; text-align:center; }
+.result-box { width:100%; max-width:600px; background:#fff; border-radius:15px; padding:25px; box-shadow:0 5px 18px rgba(0,0,0,0.08); text-align:center; }
+.result-box p { font-size:16px; margin:10px 0; }
+.high { color:#ff4c4c; font-weight:bold; }
+.moderate { color:#ffd93d; font-weight:bold; }
+.safe { color:#4cd137; font-weight:bold; }
+
+/* Examples */
+.examples { width:100%; max-width:600px; margin-top:30px; display:flex; flex-direction:column; gap:15px; }
+.examples h3 { font-size:22px; color:#4d4bb8; margin-bottom:10px; }
+.examples .example { background:#fff; padding:15px; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.08); }
+.examples .example p { margin:5px 0; }
+
+/* Responsive */
+@media(max-width:600px){ .drug-pair { flex-direction:column; align-items:flex-start; } .drug-pair label { width:auto; } .analysis input { width:100%; } .result-box, .examples { width:90%; } }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="container">
+        <div class="logo">SDIA</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="Records.html">Records</a></li>
+            <li><a href="#" class="active">Analysis</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- Analysis Form -->
+    <form class="analysis">
+        <h2>Drug Interaction Analysis</h2>
+
+        <!-- Drug Pair 1 -->
+        <div class="drug-pair">
+            <label>Drug 1:</label>
+            <input type="text" placeholder="Enter first drug" list="drug-list">
+            <label>Drug 2:</label>
+            <input type="text" placeholder="Enter second drug" list="drug-list">
+        </div>
+
+        <!-- Drug Pair 2 (مثال إضافي) -->
+        <div class="drug-pair">
+            <label>Drug 1:</label>
+            <input type="text" placeholder="Enter first drug" list="drug-list">
+            <label>Drug 2:</label>
+            <input type="text" placeholder="Enter second drug" list="drug-list">
+        </div>
+
+        <datalist id="drug-list">
+            <option value="Warfarin">
+            <option value="Ibuprofen">
+            <option value="Paracetamol">
+            <option value="Metformin">
+            <option value="Prednisone">
+            <option value="Amoxicillin">
+            <option value="Aspirin">
+        </datalist>
+
+        <div style="display:flex; gap:15px; margin-top:10px;">
+            <button type="submit" id="analyzeBtn">Analyze Interaction</button>
+            <button type="reset" id="clearBtn">Clear / New</button>
+        </div>
+        <p>Enter one or more pairs of medications to check for potential interactions.</p>
+    </form>
+
+    <!-- Result Section (مثال ثابت) -->
+    <div class="result">
+        <h2>Result:</h2>
+        <div class="result-box">
+            <p class="high">High Risk –  dangerous interference</p>
+            <p>It may lead to severe side effects.</p>
+            <p>Requires medical intervention</p>
+            <p>Suggested alternative medication: Acetaminophen</p>
+        </div>
+<div class="examples">
+    <h3>Examples:</h3>
+    <div class="example high">
+        <p>Warfarin + Ibuprofen</p>
+        <p>Risk Level: High</p>
+        <p>Details: High risk of bleeding when combined</p>
+        <p>Recommendation: Consult a doctor or choose Acetaminophen</p>
+    </div>
+    <div class="example moderate">
+        <p> Metformin + Prednisone</p>
+        <p>Risk Level: Moderate</p>
+        <p>Effect: May increase blood sugar levels</p>
+        <p>Recommendation: Continuous monitoring</p>
+    </div>
+    <div class="example safe">
+                <p>Paracetamol + Amoxicillin</p>
+                <p>Risk Level: Safe</p>
+                <p>Effect: For completely safe use</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
