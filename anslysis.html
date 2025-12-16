@@ -139,5 +139,39 @@ nav ul li a:hover { color:#4d8cff; }
     </div>
 </div>
 
+
+<script>
+const rules = [
+  { d1: "Warfarin", d2: "Ibuprofen", risk: "High", score: 0.92, msg: "High risk of bleeding", alt: "Acetaminophen" },
+  { d1: "Metformin", d2: "Prednisone", risk: "Moderate", score: 0.68, msg: "May increase blood sugar", alt: "Monitor glucose" },
+  { d1: "Paracetamol", d2: "Amoxicillin", risk: "Safe", score: 0.15, msg: "No significant interaction", alt: "None" }
+];
+
+document.querySelector(".analysis").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const inputs = document.querySelectorAll(".drug-pair input");
+  const drug1 = inputs[0].value.trim();
+  const drug2 = inputs[1].value.trim();
+
+  let result = rules.find(r =>
+    (r.d1 === drug1 && r.d2 === drug2) ||
+    (r.d1 === drug2 && r.d2 === drug1)
+  );
+
+  if(!result){
+    result = { risk:"Moderate", score:0.5, msg:"Limited data – monitor patient", alt:"Consult specialist" };
+  }
+
+  const box = document.querySelector(".result-box");
+  box.innerHTML = `
+    <p class="${result.risk.toLowerCase()}">${result.risk} Risk</p>
+    <p>${result.msg}</p>
+    <p><strong>Probability Score:</strong> ${(result.score*100).toFixed(0)}%</p>
+    <p><strong>Recommendation:</strong> ${result.alt}</p>
+  `;
+});
+</script>
+
 </body>
 </html>

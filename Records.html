@@ -4,44 +4,72 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Records - SDIA</title>
+
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
-body { font-family: 'Segoe UI', sans-serif; background:#f0f4ff; color:#1d2d50; }
+body { font-family:'Segoe UI', sans-serif; background:#f0f4ff; color:#1d2d50; }
 .container { width:90%; max-width:1200px; margin:0 auto; padding:0 20px; }
+
 /* Navbar */
-nav { position:fixed; top:0; left:0; width:100%; display:flex; justify-content:space-between; align-items:center; padding:15px 40px; background:#1d2d50; z-index:1000; }
-nav .logo { font-size:26px; font-weight:700; color:#fff; }
-nav ul { list-style:none; display:flex; gap:30px; flex-shrink:0; }
-nav ul li a { text-decoration:none; color:#fff; font-size:18px; position:relative; padding-bottom:5px; transition:0.3s; }
-nav ul li a.active::after { content:''; position:absolute; bottom:-3px; left:0; width:100%; height:3px; background:#4d8cff; border-radius:2px; }
-nav ul li a:hover { color:#4d8cff; }
-
-
-.search-filter { display:flex; justify-content:space-between; margin-top:100px; flex-wrap:wrap; gap:15px; }
-.search-filter input, .search-filter select, .search-filter button {
-    padding:10px 15px; font-size:16px; border-radius:8px; border:1px solid #ccc;
+nav {
+    position:fixed; top:0; left:0; width:100%;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:15px 40px; background:#1d2d50; z-index:1000;
 }
-.search-filter button { background:#4d8cff; color:#fff; border:none; cursor:pointer; transition:0.3s; }
+nav .logo { font-size:26px; font-weight:700; color:#fff; }
+nav ul { list-style:none; display:flex; gap:30px; }
+nav ul li a { text-decoration:none; color:#fff; font-size:18px; position:relative; }
+nav ul li a.active::after {
+    content:''; position:absolute; bottom:-5px; left:0;
+    width:100%; height:3px; background:#4d8cff;
+}
+
+/* Filters */
+.search-filter {
+    margin-top:110px;
+    display:flex; gap:15px; flex-wrap:wrap;
+}
+.search-filter input, .search-filter select, .search-filter button {
+    padding:10px 15px; font-size:16px;
+    border-radius:8px; border:1px solid #ccc;
+}
+.search-filter button {
+    background:#4d8cff; color:#fff; border:none; cursor:pointer;
+}
 .search-filter button:hover { background:#356bda; }
 
-table { width:100%; border-collapse:collapse; margin-top:20px; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 5px 18px rgba(0,0,0,0.08); }
-th, td { padding:12px; text-align:center; font-size:16px; border-bottom:1px solid #eee; }
+/* Table */
+table {
+    width:100%; border-collapse:collapse; margin-top:20px;
+    background:#fff; border-radius:10px; overflow:hidden;
+    box-shadow:0 5px 18px rgba(0,0,0,0.08);
+}
+th, td {
+    padding:12px; text-align:center; font-size:16px;
+    border-bottom:1px solid #eee;
+}
 th { background:#4d8cff; color:#fff; }
 
 .risk-high { color:#ff4c4c; font-weight:bold; }
-.risk-high::before { content:''; }
 .risk-moderate { color:#ffd93d; font-weight:bold; }
-.risk-moderate::before { content:' '; }
 .risk-safe { color:#4cd137; font-weight:bold; }
-.risk-safe::before { content:' '; }
 
+.view-btn {
+    background:#1d2d50; color:#fff;
+    padding:6px 12px; border:none; border-radius:6px;
+    cursor:pointer;
+}
+.view-btn:hover { background:#4d8cff; }
 
-@media(max-width:850px){ .search-filter { flex-direction:column; align-items:flex-start; } }
+@media(max-width:850px){
+    .search-filter { flex-direction:column; }
+}
 </style>
 </head>
+
 <body>
 
-
+<!-- Navbar -->
 <nav>
     <div class="container">
         <div class="logo">SDIA</div>
@@ -49,64 +77,124 @@ th { background:#4d8cff; color:#fff; }
             <li><a href="index.html">Home</a></li>
             <li><a href="dashboard.html">Dashboard</a></li>
             <li><a href="#" class="active">Records</a></li>
-               <li><a href="anslysis.html">Analysis</a></li>
+            <li><a href="anslysis.html">Analysis</a></li>
         </ul>
     </div>
 </nav>
 
 <div class="container">
- 
+
+    <!-- Filters -->
     <div class="search-filter">
-        <input type="text" placeholder="Search drug...">
-        <select>
+        <input type="text" id="searchInput" placeholder="Search drug...">
+        <select id="riskFilter">
             <option value="">All Risk Levels</option>
             <option value="high">High</option>
             <option value="moderate">Moderate</option>
             <option value="safe">Safe</option>
         </select>
-        <button>Download PDF ⤵</button>
+        <button onclick="exportPDF()">Export PDF</button>
     </div>
 
-   
+    <!-- Table -->
     <table>
         <thead>
             <tr>
-                <th>Analysis</th>
+                <th>ID</th>
                 <th>Drug 1</th>
                 <th>Drug 2</th>
                 <th>Risk Level</th>
+                <th>Probability</th>
                 <th>Details</th>
-                <th>Analysis Time</th>
+                <th>Time</th>
             </tr>
         </thead>
-        <tbody>
-            <tr>
+        <tbody id="recordsTable">
+            <tr data-risk="high">
                 <td>001</td>
                 <td>Warfarin</td>
                 <td>Ibuprofen</td>
                 <td class="risk-high">High</td>
-                <td>Potential bleeding risk</td>
-                <td>2025-12-04 10:15</td>
+                <td>92%</td>
+                <td>
+                    <button class="view-btn"
+                    onclick="viewDetails('Warfarin','Ibuprofen','Anticoagulant amplification increases bleeding risk')">
+                    View Details
+                    </button>
+                </td>
+                <td>2025-12-04</td>
             </tr>
-            <tr>
+
+            <tr data-risk="moderate">
                 <td>002</td>
                 <td>Metformin</td>
                 <td>Prednisone</td>
                 <td class="risk-moderate">Moderate</td>
-                <td>May raise blood sugar</td>
-                <td>2025-12-03 14:20</td>
+                <td>68%</td>
+                <td>
+                    <button class="view-btn"
+                    onclick="viewDetails('Metformin','Prednisone','Steroid-induced glucose elevation')">
+                    View Details
+                    </button>
+                </td>
+                <td>2025-12-03</td>
             </tr>
-            <tr>
+
+            <tr data-risk="safe">
                 <td>003</td>
                 <td>Paracetamol</td>
                 <td>Amoxicillin</td>
                 <td class="risk-safe">Safe</td>
-                <td>No significant interaction</td>
-                <td>2025-12-02 09:45</td>
+                <td>15%</td>
+                <td>
+                    <button class="view-btn"
+                    onclick="viewDetails('Paracetamol','Amoxicillin','No significant interaction detected')">
+                    View Details
+                    </button>
+                </td>
+                <td>2025-12-02</td>
             </tr>
         </tbody>
     </table>
 </div>
+
+<!-- JavaScript -->
+<script>
+// Filter by risk
+document.getElementById("riskFilter").addEventListener("change", function(){
+    const value = this.value;
+    document.querySelectorAll("#recordsTable tr").forEach(row=>{
+        row.style.display = (!value || row.dataset.risk === value) ? "" : "none";
+    });
+});
+
+// Search
+document.getElementById("searchInput").addEventListener("keyup", function(){
+    const txt = this.value.toLowerCase();
+    document.querySelectorAll("#recordsTable tr").forEach(row=>{
+        row.style.display = row.innerText.toLowerCase().includes(txt) ? "" : "none";
+    });
+});
+
+// View Details (LIME / SHAP simulation)
+function viewDetails(d1, d2, explanation){
+    alert(
+        "AI Explanation (XAI)\n\n" +
+        "Drugs: " + d1 + " + " + d2 + "\n\n" +
+        "LIME (Local Explanation):\n" +
+        "- Interaction pattern between selected drugs\n\n" +
+        "SHAP (Global Factors):\n" +
+        "- Side-effect severity\n" +
+        "- Pharmacological category\n\n" +
+        "Conclusion:\n" + explanation
+    );
+}
+
+// Export PDF
+function exportPDF(){
+    window.print();
+}
+</script>
 
 </body>
 </html>
